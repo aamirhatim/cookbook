@@ -61,7 +61,7 @@ export async function getUserRole(user: User, forceRefresh = false): Promise<str
  * When running against the Auth emulator, calls the emulator API directly and forces token refresh.
  */
 export async function setUserCustomClaim(uid: string, role: string = 'user'): Promise<void> {
-    if (isUsingEmulators()) {
+    if (import.meta.env.DEV && isUsingEmulators()) {
         try {
             const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'your-project-id';
             const res = await fetch(

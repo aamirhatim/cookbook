@@ -3,6 +3,9 @@ import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { IconButton } from '../atoms/IconButton';
 import { ImageUploadPlaceholder } from './ImageUploadPlaceholder';
 import { useToast } from '../../hooks/useToast';
+import { ALLOWED_IMAGE_MIME_TYPES } from '../../services/recipes';
+
+const ACCEPTED_IMAGE_TYPES = ALLOWED_IMAGE_MIME_TYPES.join(',');
 
 export interface RecipeImageUploaderProps {
   currentImageUrl?: string | null;
@@ -52,8 +55,8 @@ export const RecipeImageUploader: React.FC<RecipeImageUploaderProps> = ({
 
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      showToast('Please select a valid image file (JPEG, PNG, WebP).', 'error');
+    if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.type as (typeof ALLOWED_IMAGE_MIME_TYPES)[number])) {
+      showToast('Please select a valid image file (JPEG, PNG, WebP, GIF, or AVIF).', 'error');
       return;
     }
 
@@ -82,7 +85,7 @@ export const RecipeImageUploader: React.FC<RecipeImageUploaderProps> = ({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept={ACCEPTED_IMAGE_TYPES}
         onChange={handleFileChange}
         disabled={disabled}
         className="hidden"

@@ -37,6 +37,14 @@ import type {
 
 const RECIPES_COLLECTION = 'recipes';
 
+export const ALLOWED_IMAGE_MIME_TYPES = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+    'image/avif',
+] as const;
+
 /**
  * Uploads a recipe cover photo to Firebase Cloud Storage.
  * Saves to path: recipes/{recipeId}/{timestamp}_{filename}
@@ -46,8 +54,8 @@ export async function uploadRecipeImage(
     file: File
 ): Promise<{ imageUrl: string; storagePath: string }> {
     const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB limit
-    if (!file.type.startsWith('image/')) {
-        throw new Error('Selected file must be an image (JPEG, PNG, WebP, etc.).');
+    if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.type as (typeof ALLOWED_IMAGE_MIME_TYPES)[number])) {
+        throw new Error('Selected file must be a supported image (JPEG, PNG, WebP, GIF, or AVIF).');
     }
     if (file.size > MAX_FILE_SIZE) {
         throw new Error('Image size must be less than 5MB.');

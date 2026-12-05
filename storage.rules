@@ -2,29 +2,22 @@ rules_version = '2';
 
 service firebase.storage {
     match /b/{bucket}/o {
-        
         function isAdmin() {
             return request.auth != null && request.auth.token.role == 'admin';
         }
 
+        function isAllowedImage() {
+            return request.resource.contentType != null
+                && request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif)');
+        }
+
         // Recipe images: /recipes/{recipeId}/{fileName}
-        match /recipes/{recipeId}/{allPaths=**} {
+        match /recipes/{recipeId}/{fileName} {
             allow read: if true;
             allow create, update: if isAdmin()
                 && request.resource.size < 5 * 1024 * 1024
-                && request.resource.contentType.matches('image/.*');
+                && isAllowedImage();
             allow delete: if isAdmin();
-        }
-
-        // User avatars: /avatars/{userId}/{fileName}
-        match /avatars/{userId}/{allPaths=**} {
-            allow read: if true;
-            allow create, update: if request.auth != null && request.auth.uid == userId
-                && request.resource.size < 2 * 1024 * 1024
-                && request.resource.contentType.matches('image/.*');
-            allow delete: if request.auth != null && request.auth.uid == userId;
         }
     }
 }
-
-
