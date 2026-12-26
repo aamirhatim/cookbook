@@ -324,6 +324,7 @@ export async function getRecipes(filters: RecipeFilters = {}): Promise<Recipe[]>
 export interface SnapshotMeta {
     fromCache: boolean;
     hasPendingWrites: boolean;
+    hasDocChanges: boolean;
 }
 
 /**
@@ -348,6 +349,7 @@ export function subscribeToRecipes(
             onUpdate(recipes, {
                 fromCache: snapshot.metadata.fromCache,
                 hasPendingWrites: snapshot.metadata.hasPendingWrites,
+                hasDocChanges: snapshot.docChanges().length > 0,
             });
         },
         (error) => {

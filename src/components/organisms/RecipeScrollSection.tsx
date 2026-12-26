@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { IconChevronLeft, IconChevronRight, type Icon, type IconProps } from '@tabler/icons-react';
 import { IconButton } from '../atoms/IconButton';
 import { SectionHeader } from '../molecules/SectionHeader';
 import { RecipeTile } from './RecipeTile';
-import { subscribeToRecipes } from '../../services/recipes';
+import { useRecipes } from '../../hooks/useRecipes';
 import { useHorizontalScroll } from '../../hooks/useHorizontalScroll';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useFavorites } from '../../hooks/useFavorites';
@@ -48,40 +48,14 @@ export const RecipeScrollSection: React.FC<RecipeScrollSectionProps> = ({
 }) => {
     const isMobile = useIsMobile();
     const { isFavorite, favorites, loading: favoritesLoading } = useFavorites();
-    const [internalRecipes, setInternalRecipes] = useState<Recipe[]>([]);
-    const [internalLoading, setInternalLoading] = useState<boolean>(propRecipes === undefined);
+    const shouldFetch = propRecipes === undefined;
+    const hookResult = useRecipes(
+        filter?.authorId ? { authorId: filter.authorId } : undefined,
+        { enabled: shouldFetch }
+    );
 
-    useEffect(() => {
-        if (propRecipes !== undefined) {
-            setInternalLoading(false);
-            return;
-        }
-
-        setInternalLoading(true);
-        const unsubscribe = subscribeToRecipes(
-            filter?.authorId ? { authorId: filter.authorId } : {},
-            (fetched, metadata) => {
-                const isOffline =
-                    typeof navigator !== 'undefined' && navigator.onLine === false;
-                if (fetched.length === 0 && metadata?.fromCache && !isOffline) {
-                    // Cold empty local cache; wait for server confirmation
-                    return;
-                }
-
-                setInternalRecipes(fetched);
-                setInternalLoading(false);
-            },
-            (error) => {
-                console.error('Failed to subscribe to recipes:', error);
-                setInternalLoading(false);
-            }
-        );
-
-        return () => unsubscribe();
-    }, [propRecipes, filter?.authorId]);
-
-    const effectiveLoading = propRecipes !== undefined ? Boolean(propLoading) : internalLoading;
-    const allRecipes = propRecipes ?? internalRecipes;
+    const effectiveLoading = shouldFetch ? hookResult.loading : Boolean(propLoading);
+    const allRecipes = propRecipes ?? hookResult.recipes;
 
     const displayedRecipes = React.useMemo(() => {
         if (!filter) return allRecipes;

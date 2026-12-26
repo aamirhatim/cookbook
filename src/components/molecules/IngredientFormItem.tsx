@@ -28,7 +28,7 @@ export const IngredientFormItem: React.FC<IngredientFormItemProps> = ({
             <div className="flex gap-2 items-center w-full min-w-0">
                 <Input
                     placeholder="Ingredient (e.g. olive oil)"
-                    className="flex-1 min-w-0 h-9 placeholder:truncate"
+                    className="flex-1 min-w-0 placeholder:truncate"
                     value={ingredient.name}
                     onChange={(e) => onChange('name', e.target.value)}
                 />
@@ -36,13 +36,13 @@ export const IngredientFormItem: React.FC<IngredientFormItemProps> = ({
                     type="number"
                     step="any"
                     placeholder="Qty"
-                    className="w-14 sm:w-20 shrink-0 px-2 h-9 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-16 sm:w-20 shrink-0 px-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     value={ingredient.amount || ''}
                     onChange={(e) => onChange('amount', parseFloat(e.target.value) || 0)}
                 />
                 <Input
                     placeholder="Unit"
-                    className="w-16 sm:w-24 shrink-0 px-2 h-9"
+                    className="w-[4.5rem] sm:w-24 shrink-0 px-2"
                     value={ingredient.unit}
                     onChange={(e) => onChange('unit', e.target.value)}
                 />
@@ -50,7 +50,7 @@ export const IngredientFormItem: React.FC<IngredientFormItemProps> = ({
             <div className="flex gap-2 items-center w-full min-w-0">
                 <Input
                     placeholder="Notes (optional, e.g. extra virgin, warm)"
-                    className="flex-1 min-w-0 h-9 bg-surface-hover/50"
+                    className="flex-1 min-w-0 bg-surface-hover/50"
                     value={ingredient.notes || ''}
                     onChange={(e) => onChange('notes', e.target.value)}
                 />

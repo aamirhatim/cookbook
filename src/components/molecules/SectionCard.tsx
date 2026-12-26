@@ -46,7 +46,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
             <div className="flex items-center gap-2 w-full min-w-0">
                 <Input
                     placeholder={totalSections > 1 ? titlePlaceholder : 'Section Title (optional)'}
-                    className="flex-1 min-w-0 font-semibold h-9 bg-surface"
+                    className="flex-1 min-w-0 font-semibold bg-surface"
                     value={title}
                     onChange={(e) => onChangeTitle(e.target.value)}
                 />

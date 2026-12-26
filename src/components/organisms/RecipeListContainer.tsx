@@ -3,6 +3,7 @@ import { RecipeFilter, RecipeFilterCriteria } from '../molecules/RecipeFilter';
 import { RecipeList } from './RecipeList';
 import type { Recipe } from '../../types/recipe';
 import { IconLoader2 } from '@tabler/icons-react';
+import { Button } from '../atoms/Button';
 import { useFavorites } from '../../hooks/useFavorites';
 import { useRecipes } from '../../hooks/useRecipes';
 import { useFilteredRecipes } from '../../hooks/useFilteredRecipes';
@@ -146,13 +147,13 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
                     <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm text-center space-y-2">
                         <p>{error}</p>
                         {handleRetry && (
-                            <button
+                            <Button
                                 type="button"
+                                variant="outline"
+                                color="destructive"
                                 onClick={handleRetry}
-                                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-destructive/30 bg-surface text-destructive hover:bg-surface-hover text-xs font-semibold transition-colors"
-                            >
-                                Try again
-                            </button>
+                                text="Try again"
+                            />
                         )}
                     </div>
                 ) : (
