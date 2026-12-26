@@ -23,6 +23,7 @@ export interface RecipeScrollSectionProps {
     title: string;
     icon?: React.ComponentType<IconProps> | Icon | React.ReactNode;
     recipes?: Recipe[];
+    loading?: boolean;
     filter?: RecipeScrollSectionFilter;
     onRecipeClick?: (recipe: Recipe) => void;
     className?: string;
@@ -36,6 +37,7 @@ export const RecipeScrollSection: React.FC<RecipeScrollSectionProps> = ({
     title,
     icon,
     recipes: propRecipes,
+    loading: propLoading,
     filter,
     onRecipeClick,
     className = '',
@@ -47,30 +49,38 @@ export const RecipeScrollSection: React.FC<RecipeScrollSectionProps> = ({
     const isMobile = useIsMobile();
     const { isFavorite, favorites, loading: favoritesLoading } = useFavorites();
     const [internalRecipes, setInternalRecipes] = useState<Recipe[]>([]);
-    const [loading, setLoading] = useState<boolean>(!propRecipes);
+    const [internalLoading, setInternalLoading] = useState<boolean>(propRecipes === undefined);
 
     useEffect(() => {
-        if (propRecipes) {
-            setLoading(false);
+        if (propRecipes !== undefined) {
+            setInternalLoading(false);
             return;
         }
 
-        setLoading(true);
+        setInternalLoading(true);
         const unsubscribe = subscribeToRecipes(
             filter?.authorId ? { authorId: filter.authorId } : {},
-            (fetched) => {
+            (fetched, metadata) => {
+                const isOffline =
+                    typeof navigator !== 'undefined' && navigator.onLine === false;
+                if (fetched.length === 0 && metadata?.fromCache && !isOffline) {
+                    // Cold empty local cache; wait for server confirmation
+                    return;
+                }
+
                 setInternalRecipes(fetched);
-                setLoading(false);
+                setInternalLoading(false);
             },
             (error) => {
                 console.error('Failed to subscribe to recipes:', error);
-                setLoading(false);
+                setInternalLoading(false);
             }
         );
 
         return () => unsubscribe();
     }, [propRecipes, filter?.authorId]);
 
+    const effectiveLoading = propRecipes !== undefined ? Boolean(propLoading) : internalLoading;
     const allRecipes = propRecipes ?? internalRecipes;
 
     const displayedRecipes = React.useMemo(() => {
@@ -129,7 +139,7 @@ export const RecipeScrollSection: React.FC<RecipeScrollSectionProps> = ({
         return null;
     }
 
-    if (!loading && displayedRecipes.length === 0) {
+    if (!effectiveLoading && displayedRecipes.length === 0) {
         return null;
     }
 
@@ -175,7 +185,7 @@ export const RecipeScrollSection: React.FC<RecipeScrollSectionProps> = ({
                 role="region"
                 aria-label={`${title} recipes`}
             >
-                {loading ? (
+                {effectiveLoading ? (
                     Array.from({ length: 4 }).map((_, idx) => (
                         <div
                             key={`skeleton-${idx}`}

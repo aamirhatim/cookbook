@@ -321,13 +321,18 @@ export async function getRecipes(filters: RecipeFilters = {}): Promise<Recipe[]>
     );
 }
 
+export interface SnapshotMeta {
+    fromCache: boolean;
+    hasPendingWrites: boolean;
+}
+
 /**
  * Real-time listener for recipes matching the given filters.
  * Returns an unsubscribe function to be called when unmounting components.
  */
 export function subscribeToRecipes(
     filters: RecipeFilters = {},
-    onUpdate: (recipes: Recipe[]) => void,
+    onUpdate: (recipes: Recipe[], metadata?: SnapshotMeta) => void,
     onError?: (error: Error) => void
 ): Unsubscribe {
     const constraints = buildRecipeQueryConstraints(filters);
@@ -335,11 +340,15 @@ export function subscribeToRecipes(
 
     return onSnapshot(
         q,
+        { includeMetadataChanges: true },
         (snapshot) => {
             const recipes = snapshot.docs.map(
                 (docSnap) => normalizeRecipe(docSnap.id, docSnap.data())
             );
-            onUpdate(recipes);
+            onUpdate(recipes, {
+                fromCache: snapshot.metadata.fromCache,
+                hasPendingWrites: snapshot.metadata.hasPendingWrites,
+            });
         },
         (error) => {
             console.error('Error listening to recipe changes:', error);

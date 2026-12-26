@@ -65,7 +65,7 @@ export const TipFormItem: React.FC<TipFormItemProps> = ({
                 value={tip}
                 onChange={(e) => onChange(e.target.value)}
                 disabled={disabled}
-                className="min-h-[60px] text-sm"
+                className="min-h-[60px]"
                 rows={2}
             />
         </div>

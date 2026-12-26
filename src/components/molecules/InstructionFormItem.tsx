@@ -74,7 +74,7 @@ export const InstructionFormItem: React.FC<InstructionFormItemProps> = ({
                         placeholder="Add a helpful chef tip for this step..."
                         value={step.tip}
                         onChange={(e) => onChangeTip(e.target.value)}
-                        className="min-h-[55px] text-sm flex-1 bg-surface-hover/50"
+                        className="min-h-[55px] flex-1 bg-surface-hover/50"
                     />
                     <IconButton
                         icon={IconTrash}

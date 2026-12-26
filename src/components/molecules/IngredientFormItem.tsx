@@ -50,7 +50,7 @@ export const IngredientFormItem: React.FC<IngredientFormItemProps> = ({
             <div className="flex gap-2 items-center w-full min-w-0">
                 <Input
                     placeholder="Notes (optional, e.g. extra virgin, warm)"
-                    className="flex-1 min-w-0 text-sm h-9 bg-surface-hover/50"
+                    className="flex-1 min-w-0 h-9 bg-surface-hover/50"
                     value={ingredient.notes || ''}
                     onChange={(e) => onChange('notes', e.target.value)}
                 />

@@ -9,6 +9,9 @@ import { useFilteredRecipes } from '../../hooks/useFilteredRecipes';
 
 export interface RecipeListContainerProps {
     recipes?: Recipe[];
+    loading?: boolean;
+    error?: string | null;
+    onRetry?: () => void;
     authorId?: string;
     onRecipeClick?: (recipe: Recipe) => void;
     onEditRecipe?: (recipe: Recipe) => void;
@@ -25,6 +28,9 @@ export interface RecipeListContainerProps {
 
 export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
     recipes: propRecipes,
+    loading: propLoading,
+    error: propError,
+    onRetry,
     authorId,
     onRecipeClick,
     onEditRecipe,
@@ -40,12 +46,15 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
 }) => {
     const { isFavorite } = useFavorites();
 
+    const shouldFetch = propRecipes === undefined;
     const hookResult = useRecipes(
-        propRecipes ? undefined : { authorId, includeUnpublished: viewMode === 'admin' }
+        { authorId, includeUnpublished: viewMode === 'admin' },
+        { enabled: shouldFetch }
     );
     const recipes = propRecipes ?? hookResult.recipes;
-    const loading = propRecipes ? false : hookResult.loading;
-    const error = propRecipes ? null : hookResult.error;
+    const loading = shouldFetch ? hookResult.loading : Boolean(propLoading);
+    const error = shouldFetch ? hookResult.error : (propError ?? null);
+    const handleRetry = onRetry ?? (shouldFetch ? hookResult.retry : undefined);
 
     const [filters, setFilters] = useState<RecipeFilterCriteria>({
         searchText: '',
@@ -134,8 +143,17 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
                         <p className="text-sm">Loading recipes...</p>
                     </div>
                 ) : error ? (
-                    <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm text-center">
-                        {error}
+                    <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm text-center space-y-2">
+                        <p>{error}</p>
+                        {handleRetry && (
+                            <button
+                                type="button"
+                                onClick={handleRetry}
+                                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-destructive/30 bg-surface text-destructive hover:bg-surface-hover text-xs font-semibold transition-colors"
+                            >
+                                Try again
+                            </button>
+                        )}
                     </div>
                 ) : (
                     <RecipeList

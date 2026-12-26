@@ -10,7 +10,7 @@ import type { Recipe } from '../types/recipe';
 export function Home() {
     const navigate = useNavigate();
     const { user } = useAuth();
-    const { recipes } = useRecipes();
+    const { recipes, loading, error, retry } = useRecipes();
 
     const handleRecipeClick = (recipe: Recipe) => {
         navigate(`/recipes/${recipe.id}`, { state: { recipe } });
@@ -23,6 +23,7 @@ export function Home() {
                     title="Favorites"
                     icon={IconHeart}
                     recipes={recipes}
+                    loading={loading}
                     filter={{ onlyFavorites: true }}
                     showFavorite={false}
                     onRecipeClick={handleRecipeClick}
@@ -33,6 +34,7 @@ export function Home() {
                 title="Veg life"
                 icon={IconCarrot}
                 recipes={recipes}
+                loading={loading}
                 filter={{
                     isVeg: true,
                     excludeTags: ['condiments', 'essentials'],
@@ -45,6 +47,7 @@ export function Home() {
                 title="For the pantry"
                 icon={IconMilk}
                 recipes={recipes}
+                loading={loading}
                 showTags={false}
                 filter={{
                     includeTags: ['condiments', 'pantry'],
@@ -56,6 +59,7 @@ export function Home() {
                 title="Desi foods"
                 icon={IconPlant2}
                 recipes={recipes}
+                loading={loading}
                 showCuisine={false}
                 filter={{
                     cuisine: ['india', 'pakistan', 'southeast asia', 'sri lanka'],
@@ -71,6 +75,9 @@ export function Home() {
 
                 <RecipeListContainer
                     recipes={recipes}
+                    loading={loading}
+                    error={error}
+                    onRetry={retry}
                     filterPosition="top"
                     onRecipeClick={handleRecipeClick}
                 />
