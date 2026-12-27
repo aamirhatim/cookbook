@@ -51,11 +51,14 @@ export function Account() {
     };
 
     return (
-        <div className="space-y-6 w-full">
-            <SectionHeader
-                title="Account"
-                icon={IconUser}
-            />
+        <div className="w-full">
+            <div className="sticky top-0 z-20 bg-background/95 backdrop-blur-md -mx-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 mb-4 lg:mx-0 lg:px-0 lg:pt-3">
+                <SectionHeader
+                    title="Account"
+                    icon={IconUser}
+                    className="!mb-0"
+                />
+            </div>
 
             {/* Main Account Details Card */}
             <main className="w-full space-y-6">

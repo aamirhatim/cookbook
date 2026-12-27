@@ -32,7 +32,7 @@ export const AccountDetailsCard: React.FC<AccountDetailsCardProps> = ({
                     <div className="h-6 bg-muted rounded w-36" />
                     <div className="h-4 bg-muted rounded w-48" />
                 </div>
-                <div className="pt-2 border-t border-border space-y-3">
+                <div className="pt-2 space-y-3">
                     <div className="h-11 bg-muted rounded-xl w-full" />
                     <div className="h-11 bg-muted rounded-xl w-full" />
                 </div>
@@ -82,7 +82,7 @@ export const AccountDetailsCard: React.FC<AccountDetailsCardProps> = ({
             </div>
 
             {/* Account Actions */}
-            <div className="pt-2 border-t border-border space-y-3">
+            <div className="pt-2 space-y-3">
                 {/* Sign Out Button */}
                 <Button
                     icon={IconLogout}

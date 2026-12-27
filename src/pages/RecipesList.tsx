@@ -20,7 +20,10 @@ export function RecipesList() {
             </header>
 
             <main className="w-full">
-                <RecipeListContainer onRecipeClick={handleRecipeClick} />
+                <RecipeListContainer
+                    filterPosition="top"
+                    onRecipeClick={handleRecipeClick}
+                />
             </main>
         </div>
     );

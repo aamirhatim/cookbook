@@ -11,6 +11,8 @@ import { ScrollToTop } from './components/layout/ScrollToTop';
 import { IconLoader2 } from '@tabler/icons-react';
 
 const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })));
+const Favorites = lazy(() => import('./pages/Favorites').then((m) => ({ default: m.Favorites })));
+const Search = lazy(() => import('./pages/Search').then((m) => ({ default: m.Search })));
 const AdminRecipesList = lazy(() => import('./pages/AdminRecipesList').then((m) => ({ default: m.AdminRecipesList })));
 const RecipeManager = lazy(() => import('./pages/RecipeManager').then((m) => ({ default: m.RecipeManager })));
 const AdminInspirations = lazy(() => import('./pages/AdminInspirations').then((m) => ({ default: m.AdminInspirations })));
@@ -44,11 +46,13 @@ export default function App() {
                                             {/* Persistent MainLayout routes */}
                                             <Route element={<MainLayout />}>
                                                 <Route path="/" element={<Home />} />
+                                                <Route path="/search" element={<Search />} />
                                                 <Route path="/recipes" element={<RecipesList />} />
                                                 <Route path="/recipes/:recipeId" element={<RecipeViewer />} />
 
                                                 {/* Protected member routes within MainLayout */}
                                                 <Route element={<ProtectedRoute />}>
+                                                    <Route path="/favorites" element={<Favorites />} />
                                                     <Route path="/account" element={<Account />} />
                                                 </Route>
                                             </Route>

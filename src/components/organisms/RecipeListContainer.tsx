@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { RecipeFilter, RecipeFilterCriteria } from '../molecules/RecipeFilter';
 import { RecipeList } from './RecipeList';
 import type { Recipe } from '../../types/recipe';
-import { IconLoader2 } from '@tabler/icons-react';
+import { IconLoader2, IconSearch } from '@tabler/icons-react';
 import { Button } from '../atoms/Button';
 import { useFavorites } from '../../hooks/useFavorites';
 import { useRecipes } from '../../hooks/useRecipes';
@@ -24,6 +24,9 @@ export interface RecipeListContainerProps {
     viewMode?: 'responsive' | 'list' | 'tile' | 'admin';
     filterPosition?: 'top' | 'bottom';
     showFavoritesFilter?: boolean;
+    stickyHeader?: React.ReactNode;
+    emptyMessage?: string;
+    requireSearchText?: boolean;
     leftAction?: React.ReactNode;
 }
 
@@ -43,6 +46,9 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
     viewMode = 'responsive',
     filterPosition,
     showFavoritesFilter,
+    stickyHeader,
+    emptyMessage,
+    requireSearchText = false,
     leftAction,
 }) => {
     const { isFavorite } = useFavorites();
@@ -116,11 +122,14 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
                 className={
                     effectiveFilterPosition === 'top'
                         ? isStickyActive
-                            ? 'sticky top-0 z-20 bg-background/95 backdrop-blur-md pb-4 pt-1 border-b border-border/40 mb-4'
+                            ? 'sticky top-0 z-20 bg-background/95 backdrop-blur-md -mx-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-border/40 mb-4 lg:mx-0 lg:px-0 lg:pt-3'
                             : 'w-full pb-4'
                         : 'w-full pt-4 border-t border-border/40'
                 }
             >
+                {effectiveFilterPosition === 'top' && isStickyActive && stickyHeader && (
+                    <div className="mb-5">{stickyHeader}</div>
+                )}
                 <RecipeFilter
                     onFilterChange={setFilters}
                     availableCuisines={availableCuisines}
@@ -138,7 +147,17 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
 
             {/* Recipe List Area with bottom padding to ensure content is not obscured when filter is fixed at bottom */}
             <div className={listBottomPadding}>
-                {loading ? (
+                {requireSearchText && !filters.searchText.trim() ? (
+                    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-xl bg-surface border border-dashed border-border">
+                        <div className="w-12 h-12 rounded-full bg-surface-hover flex items-center justify-center text-muted-foreground mb-3">
+                            <IconSearch className="w-6 h-6" stroke={1} />
+                        </div>
+                        <p className="text-sm font-medium text-foreground">Search for recipes</p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Enter a recipe name, ingredient, equipment, or tag to see results.
+                        </p>
+                    </div>
+                ) : loading ? (
                     <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
                         <IconLoader2 className="w-8 h-8 animate-spin text-primary mb-2" stroke={1} />
                         <p className="text-sm">Loading recipes...</p>
@@ -165,9 +184,10 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
                         onTogglePublishRecipe={onTogglePublishRecipe}
                         viewMode={viewMode}
                         emptyMessage={
-                            filters.onlyFavorites
+                            emptyMessage ??
+                            (filters.onlyFavorites
                                 ? 'No favorite recipes found matching your filters.'
-                                : 'No recipes found matching your filters.'
+                                : 'No recipes found matching your filters.')
                         }
                     />
                 )}

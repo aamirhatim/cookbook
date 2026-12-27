@@ -32,7 +32,7 @@ export const RecipeScrollController: FC<RecipeScrollControllerProps> = ({
     return (
         <aside
             aria-label="Recipe quick scroll controls"
-            className={`fixed bottom-6 right-4 sm:right-6 z-40 lg:hidden flex flex-col items-center bg-surface/90 backdrop-blur-md border border-border shadow-lg shadow-black/5 dark:shadow-black/20 rounded-2xl p-1 gap-0.5 ${className}`}
+            className={`fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 lg:hidden flex flex-col items-center bg-surface/90 backdrop-blur-md border border-border shadow-lg shadow-black/5 dark:shadow-black/20 rounded-2xl p-1 gap-0.5 ${className}`}
         >
             {/* Jump to tips section (if present) */}
             {onScrollToTips && (

@@ -54,7 +54,7 @@ export function Navbar({ className = '' }: { className?: string } = {}) {
                 </Link>
             </div>
 
-            <div className="shrink-0 flex items-center gap-2 self-end lg:self-auto lg:mt-auto lg:w-full lg:flex-col lg:gap-2 lg:items-center lg:justify-center">
+            <div className="hidden lg:flex shrink-0 items-center gap-2 self-end lg:self-auto lg:mt-auto lg:w-full lg:flex-col lg:gap-2 lg:items-center lg:justify-center">
                 <IconButton
                     icon={IconHome2}
                     onClick={handleHomeClick}

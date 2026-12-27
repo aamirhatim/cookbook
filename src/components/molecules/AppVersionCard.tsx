@@ -80,7 +80,7 @@ export const AppVersionCard: React.FC = () => {
             </div>
 
             {/* Action Button */}
-            <div className="pt-2 border-t border-border">
+            <div className="pt-2">
                 <Button
                     icon={IconRefresh}
                     text={isChecking ? 'Checking for updates...' : 'Check for Updates'}
