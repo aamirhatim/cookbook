@@ -7,82 +7,205 @@
         color-scheme: light dark;
 
         /* Base Canvas & Surfaces */
-        --background: light-dark(#F0EEE9, #151413);
-        --foreground: light-dark(#1E1C1A, #F0EEE9);
-        --surface: light-dark(#FDFCFA, #201E1C);
-        --surface-hover: light-dark(#E7E3DB, #2B2926);
-        --surface-foreground: light-dark(#1E1C1A, #EDE9E3);
+        --background: #F0EEE9;
+        --foreground: #1E1C1A;
+        --surface: #FDFCFA;
+        --surface-hover: #E7E3DB;
+        --surface-foreground: #1E1C1A;
 
         /* Brand / Primary (Culinary warm amber) */
-        --primary: light-dark(#FF8D00, #FFA02E);
-        --primary-foreground: light-dark(#1E1C1A, #F0EEE9);
+        --primary: #FF8D00;
+        --primary-foreground: #1E1C1A;
 
         /* Secondary */
-        --secondary: light-dark(#D5D5D8, #2C2B2E);
-        --secondary-foreground: light-dark(#1E1C1A, #D5D5D8);
+        --secondary: #D5D5D8;
+        --secondary-foreground: #1E1C1A;
 
         /* Tertiary */
-        --tertiary: light-dark(#E2E1E4, #232225);
-        --tertiary-foreground: light-dark(#343230, #B5B4B8);
+        --tertiary: #E2E1E4;
+        --tertiary-foreground: #343230;
 
         /* Muted & Subdued Elements */
-        --muted: light-dark(#E5E4E2, #1E1D20);
-        --muted-foreground: light-dark(#6F6D6B, #8C8A8F);
+        --muted: #E5E4E2;
+        --muted-foreground: #6F6D6B;
 
         /* Accents */
         --accent: var(--primary);
         --accent-foreground: var(--primary-foreground);
 
         /* Feedback & Destructive */
-        --destructive: light-dark(#DC2626, #F87171);
-        --destructive-foreground: light-dark(#FFFFFF, #151413);
+        --destructive: #DC2626;
+        --destructive-foreground: #FFFFFF;
 
         /* Favorites */
-        --favorite: light-dark(#E4445E, #F06A80);
-        --favorite-foreground: light-dark(#ffffff, #1c1917);
+        --favorite: #E4445E;
+        --favorite-foreground: #ffffff;
         --favorites: var(--favorite);
         --favorites-foreground: var(--favorite-foreground);
 
         /* Purple */
         --purple: var(--purple-fg);
-        --purple-fg: light-dark(#4E216A, #EDE0F7);
+        --purple-fg: #4E216A;
         --purple-foreground: var(--purple-bg);
-        --purple-bg: light-dark(#EDE0F7, #4E216A);
+        --purple-bg: #EDE0F7;
         --purple-background: var(--purple-bg);
 
         /* Green */
         --green: var(--green-fg);
-        --green-fg: light-dark(#1D4326, #C8E4CA);
+        --green-fg: #1D4326;
         --green-foreground: var(--green-bg);
-        --green-bg: light-dark(#C8E4CA, #14281B);
+        --green-bg: #C8E4CA;
         --green-background: var(--green-bg);
 
         /* Blue */
         --blue: var(--blue-fg);
-        --blue-fg: light-dark(#0F3854, #BAE0F3);
+        --blue-fg: #0F3854;
         --blue-foreground: var(--blue-bg);
-        --blue-bg: light-dark(#BAE0F3, #122634);
+        --blue-bg: #BAE0F3;
         --blue-background: var(--blue-bg);
 
         /* Yellow */
         --yellow: var(--yellow-fg);
-        --yellow-fg: light-dark(#544310, #F4EFC8);
+        --yellow-fg: #544310;
         --yellow-foreground: var(--yellow-bg);
-        --yellow-bg: light-dark(#F4EFC8, #2B240F);
+        --yellow-bg: #F4EFC8;
         --yellow-background: var(--yellow-bg);
 
         /* Borders, Inputs, Focus Rings */
-        --border: light-dark(#e7e5e4, #292524);
-        --input: light-dark(#e7e5e4, #292524);
+        --border: #e7e5e4;
+        --input: #e7e5e4;
         --ring: var(--primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not(.light) {
+            color-scheme: dark;
+
+            --background: #151413;
+            --foreground: #F0EEE9;
+            --surface: #201E1C;
+            --surface-hover: #2B2926;
+            --surface-foreground: #EDE9E3;
+
+            --primary: #FFA02E;
+            --primary-foreground: #F0EEE9;
+
+            --secondary: #2C2B2E;
+            --secondary-foreground: #D5D5D8;
+
+            --tertiary: #232225;
+            --tertiary-foreground: #B5B4B8;
+
+            --muted: #1E1D20;
+            --muted-foreground: #8C8A8F;
+
+            --destructive: #F87171;
+            --destructive-foreground: #151413;
+
+            --favorite: #F06A80;
+            --favorite-foreground: #1c1917;
+
+            --purple-fg: #EDE0F7;
+            --purple-bg: #4E216A;
+
+            --green-fg: #C8E4CA;
+            --green-bg: #14281B;
+
+            --blue-fg: #BAE0F3;
+            --blue-bg: #122634;
+
+            --yellow-fg: #F4EFC8;
+            --yellow-bg: #2B240F;
+
+            --border: #292524;
+            --input: #292524;
+        }
     }
 
     .dark {
         color-scheme: dark;
+
+        --background: #151413;
+        --foreground: #F0EEE9;
+        --surface: #201E1C;
+        --surface-hover: #2B2926;
+        --surface-foreground: #EDE9E3;
+
+        --primary: #FFA02E;
+        --primary-foreground: #F0EEE9;
+
+        --secondary: #2C2B2E;
+        --secondary-foreground: #D5D5D8;
+
+        --tertiary: #232225;
+        --tertiary-foreground: #B5B4B8;
+
+        --muted: #1E1D20;
+        --muted-foreground: #8C8A8F;
+
+        --destructive: #F87171;
+        --destructive-foreground: #151413;
+
+        --favorite: #F06A80;
+        --favorite-foreground: #1c1917;
+
+        --purple-fg: #EDE0F7;
+        --purple-bg: #4E216A;
+
+        --green-fg: #C8E4CA;
+        --green-bg: #14281B;
+
+        --blue-fg: #BAE0F3;
+        --blue-bg: #122634;
+
+        --yellow-fg: #F4EFC8;
+        --yellow-bg: #2B240F;
+
+        --border: #292524;
+        --input: #292524;
     }
 
     .light {
         color-scheme: light;
+
+        --background: #F0EEE9;
+        --foreground: #1E1C1A;
+        --surface: #FDFCFA;
+        --surface-hover: #E7E3DB;
+        --surface-foreground: #1E1C1A;
+
+        --primary: #FF8D00;
+        --primary-foreground: #1E1C1A;
+
+        --secondary: #D5D5D8;
+        --secondary-foreground: #1E1C1A;
+
+        --tertiary: #E2E1E4;
+        --tertiary-foreground: #343230;
+
+        --muted: #E5E4E2;
+        --muted-foreground: #6F6D6B;
+
+        --destructive: #DC2626;
+        --destructive-foreground: #FFFFFF;
+
+        --favorite: #E4445E;
+        --favorite-foreground: #ffffff;
+
+        --purple-fg: #4E216A;
+        --purple-bg: #EDE0F7;
+
+        --green-fg: #1D4326;
+        --green-bg: #C8E4CA;
+
+        --blue-fg: #0F3854;
+        --blue-bg: #BAE0F3;
+
+        --yellow-fg: #544310;
+        --yellow-bg: #F4EFC8;
+
+        --border: #e7e5e4;
+        --input: #e7e5e4;
     }
 }
 
