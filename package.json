@@ -17,6 +17,7 @@
         "migrate:prod": "node scripts/migrate-to-prod.mjs"
     },
     "dependencies": {
+        "@fontsource/bungee": "^6.0.0",
         "@tabler/icons-react": "^3.55.0",
         "firebase": "^11.4.0",
         "react": "^19.3.1",
