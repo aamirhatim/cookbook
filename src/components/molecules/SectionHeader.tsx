@@ -41,8 +41,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         >
             <div className="flex items-center gap-3 min-w-0">
                 {renderIcon()}
-                <HeadingTag className="text-xl sm:text-2xl bungee-regular text-foreground truncate">
-                    {title}
+                <HeadingTag className="text-xl sm:text-2xl bungee-regular text-foreground min-w-0 relative z-[1]">
+                    <span className="block truncate">{title}</span>
                 </HeadingTag>
             </div>
 
