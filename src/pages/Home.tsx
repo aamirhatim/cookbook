@@ -17,7 +17,7 @@ export function Home() {
     };
 
     return (
-        <div className="w-full space-y-8">
+        <div className="w-full space-y-8 pt-[max(0.75rem,env(safe-area-inset-top))] lg:pt-3">
             {user && (
                 <RecipeScrollSection
                     title="Favorites"

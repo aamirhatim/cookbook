@@ -35,7 +35,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 
     return (
         <div
-            className={`flex items-center justify-between px-1 gap-4 ${
+            className={`flex items-center justify-between min-h-9 px-1 gap-4 ${
                 noMargin ? '' : 'mb-3'
             } ${className}`.trim()}
         >
