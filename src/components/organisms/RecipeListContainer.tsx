@@ -4,6 +4,8 @@ import { RecipeList } from './RecipeList';
 import type { Recipe } from '../../types/recipe';
 import { IconLoader2, IconSearch } from '@tabler/icons-react';
 import { Button } from '../atoms/Button';
+import { EmptyState } from '../molecules/EmptyState';
+import { StickyPageHeader } from '../layout/StickyPageHeader';
 import { useFavorites } from '../../hooks/useFavorites';
 import { useRecipes } from '../../hooks/useRecipes';
 import { useFilteredRecipes } from '../../hooks/useFilteredRecipes';
@@ -99,6 +101,17 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
     const effectiveShowFavorites =
         showFavoritesFilter !== undefined ? showFavoritesFilter : viewMode !== 'admin';
 
+    const filterElement = (
+        <RecipeFilter
+            onFilterChange={setFilters}
+            availableCuisines={availableCuisines}
+            position={effectiveFilterPosition}
+            sticky={false}
+            showFavoritesFilter={effectiveShowFavorites}
+            leftAction={leftAction}
+        />
+    );
+
     const filterToolbar =
         isStickyActive && effectiveFilterPosition === 'bottom' ? (
             <div
@@ -116,28 +129,23 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
                     />
                 </div>
             </div>
+        ) : effectiveFilterPosition === 'top' && isStickyActive ? (
+            <StickyPageHeader>
+                <div data-recipe-filter-bar="true">
+                    {stickyHeader && <div className="mb-5">{stickyHeader}</div>}
+                    {filterElement}
+                </div>
+            </StickyPageHeader>
         ) : (
             <div
                 data-recipe-filter-bar="true"
                 className={
                     effectiveFilterPosition === 'top'
-                        ? isStickyActive
-                            ? 'sticky top-0 z-20 bg-background/95 backdrop-blur-md -mx-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-border/40 mb-4 lg:mx-0 lg:px-0 lg:pt-3'
-                            : 'w-full pb-4'
+                        ? 'w-full pb-4'
                         : 'w-full pt-4 border-t border-border/40'
                 }
             >
-                {effectiveFilterPosition === 'top' && isStickyActive && stickyHeader && (
-                    <div className="mb-5">{stickyHeader}</div>
-                )}
-                <RecipeFilter
-                    onFilterChange={setFilters}
-                    availableCuisines={availableCuisines}
-                    position={effectiveFilterPosition}
-                    sticky={false}
-                    showFavoritesFilter={effectiveShowFavorites}
-                    leftAction={leftAction}
-                />
+                {filterElement}
             </div>
         );
 
@@ -148,15 +156,11 @@ export const RecipeListContainer: React.FC<RecipeListContainerProps> = ({
             {/* Recipe List Area with bottom padding to ensure content is not obscured when filter is fixed at bottom */}
             <div className={listBottomPadding}>
                 {requireSearchText && !filters.searchText.trim() ? (
-                    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-xl bg-surface border border-dashed border-border">
-                        <div className="w-12 h-12 rounded-full bg-surface-hover flex items-center justify-center text-muted-foreground mb-3">
-                            <IconSearch className="w-6 h-6" stroke={1} />
-                        </div>
-                        <p className="text-sm font-medium text-foreground">Search for recipes</p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                            Enter a recipe name, ingredient, equipment, or tag to see results.
-                        </p>
-                    </div>
+                    <EmptyState
+                        icon={IconSearch}
+                        title="Search for recipes"
+                        description="Enter a recipe name, ingredient, equipment, or tag to see results."
+                    />
                 ) : loading ? (
                     <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
                         <IconLoader2 className="w-8 h-8 animate-spin text-primary mb-2" stroke={1} />

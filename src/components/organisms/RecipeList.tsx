@@ -4,6 +4,7 @@ import { RecipeTile } from './RecipeTile';
 import { RecipeAdminRowItem } from './RecipeAdminRowItem';
 import type { Recipe } from '../../types/recipe';
 import { IconToolsKitchen2 } from '@tabler/icons-react';
+import { EmptyState } from '../molecules/EmptyState';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 export interface RecipeListProps {
@@ -31,15 +32,11 @@ export const RecipeList: React.FC<RecipeListProps> = ({
 
   if (recipes.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-xl bg-surface border border-dashed border-border">
-        <div className="w-12 h-12 rounded-full bg-surface-hover flex items-center justify-center text-muted-foreground mb-3">
-          <IconToolsKitchen2 className="w-6 h-6" stroke={1} />
-        </div>
-        <p className="text-sm font-medium text-foreground">{emptyMessage}</p>
-        <p className="text-xs text-muted-foreground mt-1">
-          Try adjusting your search or filters to see more recipes.
-        </p>
-      </div>
+      <EmptyState
+        icon={IconToolsKitchen2}
+        title={emptyMessage}
+        description="Try adjusting your search or filters to see more recipes."
+      />
     );
   }
 

@@ -1,35 +1,11 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { IconHome2, IconUser } from '@tabler/icons-react';
+import { Link, useLocation } from 'react-router-dom';
 import { IconButton } from '../atoms/IconButton';
-import { useAuth } from '../../contexts/AuthContext';
-import { useAuthModal } from '../../hooks/useAuthModal';
+import { useAppNavigation } from '../../hooks/useAppNavigation';
 
 export function Navbar({ className = '' }: { className?: string } = {}) {
     const location = useLocation();
-    const navigate = useNavigate();
-    const { user } = useAuth();
-    const { openLoginModal } = useAuthModal();
-
+    const navItems = useAppNavigation();
     const isHome = location.pathname === '/';
-    const isAccount = location.pathname === '/account';
-
-    const handleHomeClick = () => {
-        if (isHome) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
-        navigate('/');
-    };
-
-    const handleAccountClick = () => {
-        if (isAccount) return;
-
-        if (user) {
-            navigate('/account');
-        } else {
-            openLoginModal();
-        }
-    };
 
     return (
         <header
@@ -54,22 +30,23 @@ export function Navbar({ className = '' }: { className?: string } = {}) {
                 </Link>
             </div>
 
-            <div className="hidden lg:flex shrink-0 items-center gap-2 self-end lg:self-auto lg:mt-auto lg:w-full lg:flex-col lg:gap-2 lg:items-center lg:justify-center">
-                <IconButton
-                    icon={IconHome2}
-                    onClick={handleHomeClick}
-                    title="Home"
-                    ariaLabel="Home"
-                    active={isHome}
-                />
-                <IconButton
-                    icon={IconUser}
-                    onClick={handleAccountClick}
-                    title="Account"
-                    ariaLabel="Account"
-                    active={isAccount}
-                />
-            </div>
+            <nav
+                aria-label="Desktop navigation"
+                className="hidden lg:flex shrink-0 items-center gap-2 self-end lg:self-auto lg:mt-auto lg:w-full lg:flex-col lg:gap-2 lg:items-center lg:justify-center"
+            >
+                {navItems.map(({ id, label, icon, activeIcon, isActive, onClick }) => (
+                    <IconButton
+                        key={id}
+                        icon={icon}
+                        activeIcon={activeIcon}
+                        onClick={onClick}
+                        title={label}
+                        ariaLabel={label}
+                        active={isActive}
+                        aria-current={isActive ? 'page' : undefined}
+                    />
+                ))}
+            </nav>
         </header>
     );
 }

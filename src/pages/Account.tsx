@@ -10,6 +10,7 @@ import { deleteUserAccount } from '../services/users';
 import { AccountDetailsCard } from '../components/molecules/AccountDetailsCard';
 import { AppVersionCard } from '../components/molecules/AppVersionCard';
 import { SectionHeader } from '../components/molecules/SectionHeader';
+import { StickyPageHeader } from '../components/layout/StickyPageHeader';
 
 export function Account() {
     const navigate = useNavigate();
@@ -52,16 +53,17 @@ export function Account() {
 
     return (
         <div className="w-full">
-            <div className="sticky top-0 z-20 bg-background/95 backdrop-blur-md -mx-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 mb-4 lg:mx-0 lg:px-0 lg:pt-3">
+            <StickyPageHeader bordered={false}>
                 <SectionHeader
                     title="Account"
                     icon={IconUser}
-                    className="!mb-0"
+                    as="h1"
+                    noMargin
                 />
-            </div>
+            </StickyPageHeader>
 
             {/* Main Account Details Card */}
-            <main className="w-full space-y-6">
+            <div className="w-full space-y-6">
                 <AccountDetailsCard
                     profile={profile}
                     role={role}
@@ -87,7 +89,7 @@ export function Account() {
                         </div>
                     </div>
                 )}
-            </main>
+            </div>
         </div>
     );
 }

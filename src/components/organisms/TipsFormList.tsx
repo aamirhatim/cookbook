@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import { IconPlus, IconSparkleHighlight } from '@tabler/icons-react';
+import { EmptyState } from '../molecules/EmptyState';
 import { TipFormItem } from '../molecules/TipFormItem';
 
 export interface TipsFormListProps {
@@ -49,20 +50,21 @@ export const TipsFormList: React.FC<TipsFormListProps> = ({
     return (
         <div className="flex flex-col gap-3 w-full min-w-0">
             {tips.length === 0 ? (
-                <div className="p-4 rounded-xl bg-surface border border-dashed border-border text-center space-y-2">
-                    <p className="text-xs text-muted-foreground">
-                        No tips added yet. Add chef advice, cooking techniques, or ingredient substitutions.
-                    </p>
-                    <button
-                        type="button"
-                        onClick={handleAddItem}
-                        disabled={disabled}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-primary hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                        <IconSparkleHighlight className="w-4 h-4" stroke={1.5} />
-                        <span>Add First Tip</span>
-                    </button>
-                </div>
+                <EmptyState
+                    compact
+                    description="No tips added yet. Add chef advice, cooking techniques, or ingredient substitutions."
+                    action={
+                        <button
+                            type="button"
+                            onClick={handleAddItem}
+                            disabled={disabled}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-primary hover:bg-surface-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            <IconSparkleHighlight className="w-4 h-4" stroke={1.5} />
+                            <span>Add First Tip</span>
+                        </button>
+                    }
+                />
             ) : (
                 <div className="flex flex-col gap-3">
                     {tips.map((tip, idx) => (

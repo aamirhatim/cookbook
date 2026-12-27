@@ -22,9 +22,9 @@ export function Favorites() {
     };
 
     return (
-        <main className="w-full">
+        <div className="w-full">
             <RecipeListContainer
-                stickyHeader={<SectionHeader title="Favorites" icon={IconHeart} className="!mb-0" />}
+                stickyHeader={<SectionHeader title="Favorites" icon={IconHeart} as="h1" noMargin />}
                 recipes={favoriteRecipes}
                 loading={recipesLoading || favoritesLoading}
                 error={error}
@@ -35,7 +35,7 @@ export function Favorites() {
                 emptyMessage="No favorite recipes found."
                 onRecipeClick={handleRecipeClick}
             />
-        </main>
+        </div>
     );
 }
 

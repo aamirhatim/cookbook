@@ -12,15 +12,15 @@ export function Search() {
     };
 
     return (
-        <main className="w-full">
+        <div className="w-full">
             <RecipeListContainer
-                stickyHeader={<SectionHeader title="Search" icon={IconSearch} className="!mb-0" />}
+                stickyHeader={<SectionHeader title="Search" icon={IconSearch} as="h1" noMargin />}
                 filterPosition="top"
                 stickyFilter={true}
                 requireSearchText={true}
                 onRecipeClick={handleRecipeClick}
             />
-        </main>
+        </div>
     );
 }
 

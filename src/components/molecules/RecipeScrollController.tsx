@@ -5,6 +5,11 @@ import {
     IconListCheck,
     IconSparkleHighlight,
 } from '@tabler/icons-react';
+import {
+    FloatingDock,
+    FloatingDockButton,
+    FloatingDockDivider,
+} from './FloatingDock';
 
 export interface RecipeScrollControllerProps {
     onScrollToTop: () => void;
@@ -26,71 +31,62 @@ export const RecipeScrollController: FC<RecipeScrollControllerProps> = ({
         callback();
     };
 
-    const buttonClasses =
-        'w-11 h-11 flex items-center justify-center rounded-xl text-muted-foreground bg-transparent select-none outline-none focus:outline-none transition-transform duration-100 active:scale-90 active:bg-primary/15 active:text-primary';
-
     return (
-        <aside
-            aria-label="Recipe quick scroll controls"
-            className={`fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 lg:hidden flex flex-col items-center bg-surface/90 backdrop-blur-md border border-border shadow-lg shadow-black/5 dark:shadow-black/20 rounded-2xl p-1 gap-0.5 ${className}`}
+        <FloatingDock
+            as="aside"
+            direction="column"
+            ariaLabel="Recipe quick scroll controls"
+            className={`fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 lg:hidden ${className}`.trim()}
         >
             {/* Jump to tips section (if present) */}
             {onScrollToTips && (
                 <>
-                    <button
-                        type="button"
+                    <FloatingDockButton
                         onClick={handleAction(onScrollToTips)}
                         onPointerUp={(e) => e.currentTarget.blur()}
                         title="Tips"
-                        aria-label="Scroll to recipe tips"
-                        className={buttonClasses}
+                        ariaLabel="Scroll to recipe tips"
                     >
                         <IconSparkleHighlight size={22} stroke={1.5} />
-                    </button>
+                    </FloatingDockButton>
 
-                    <div className="w-5 h-px bg-border/60" />
+                    <FloatingDockDivider direction="column" />
                 </>
             )}
 
             {/* Jump to ingredients section */}
-            <button
-                type="button"
+            <FloatingDockButton
                 onClick={handleAction(onScrollToIngredients)}
                 onPointerUp={(e) => e.currentTarget.blur()}
                 title="Ingredients"
-                aria-label="Scroll to ingredients"
-                className={buttonClasses}
+                ariaLabel="Scroll to ingredients"
             >
-                <IconToolsKitchen size={22} stroke={1} />
-            </button>
+                <IconToolsKitchen size={22} stroke={1.5} />
+            </FloatingDockButton>
 
-            <div className="w-5 h-px bg-border/60" />
+            <FloatingDockDivider direction="column" />
 
             {/* Jump to instructions section (first unchecked step) */}
-            <button
-                type="button"
+            <FloatingDockButton
                 onClick={handleAction(onScrollToInstructions)}
                 onPointerUp={(e) => e.currentTarget.blur()}
                 title="Instructions"
-                aria-label="Scroll to next instruction step"
-                className={buttonClasses}
+                ariaLabel="Scroll to next instruction step"
             >
-                <IconListCheck size={22} stroke={1} />
-            </button>
+                <IconListCheck size={22} stroke={1.5} />
+            </FloatingDockButton>
 
-            <div className="w-5 h-px bg-border/60" />
+            <FloatingDockDivider direction="column" />
 
             {/* Jump to top of page */}
-            <button
-                type="button"
+            <FloatingDockButton
                 onClick={handleAction(onScrollToTop)}
                 onPointerUp={(e) => e.currentTarget.blur()}
                 title="Top of page"
-                aria-label="Scroll to top of recipe"
-                className={buttonClasses}
+                ariaLabel="Scroll to top of recipe"
             >
-                <IconArrowBigUpLines size={22} stroke={1} />
-            </button>
-        </aside>
+                <IconArrowBigUpLines size={22} stroke={1.5} />
+            </FloatingDockButton>
+        </FloatingDock>
     );
 };

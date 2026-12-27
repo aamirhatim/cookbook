@@ -4,6 +4,10 @@ import type { Icon, IconProps } from '@tabler/icons-react';
 export interface SectionHeaderProps {
     /** Title text displayed in the header */
     title: string;
+    /** Heading element level for semantic hierarchy */
+    as?: 'h1' | 'h2';
+    /** Remove default bottom margin when spacing is managed by a parent wrapper */
+    noMargin?: boolean;
     /** Optional icon displayed before the title */
     icon?: React.ComponentType<IconProps> | Icon | React.ReactNode;
     /** Optional content rendered on the right side of the header bar (e.g. navigation buttons) */
@@ -14,6 +18,8 @@ export interface SectionHeaderProps {
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
     title,
+    as: HeadingTag = 'h2',
+    noMargin = false,
     icon,
     rightAction,
     className = '',
@@ -28,12 +34,16 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     };
 
     return (
-        <div className={`flex items-center justify-between mb-3 px-1 gap-4 ${className}`.trim()}>
+        <div
+            className={`flex items-center justify-between px-1 gap-4 ${
+                noMargin ? '' : 'mb-3'
+            } ${className}`.trim()}
+        >
             <div className="flex items-center gap-3 min-w-0">
                 {renderIcon()}
-                <h2 className="text-xl sm:text-2xl bungee-regular text-foreground truncate">
+                <HeadingTag className="text-xl sm:text-2xl bungee-regular text-foreground truncate">
                     {title}
-                </h2>
+                </HeadingTag>
             </div>
 
             {rightAction && (

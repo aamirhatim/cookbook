@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { IconButton } from '../atoms/IconButton';
 import { ConfirmationButton } from '../atoms/ConfirmationButton';
+import { StickyPageHeader } from '../layout/StickyPageHeader';
 import { useToast } from '../../hooks/useToast';
 import { deleteRecipe } from '../../services/recipes';
 
@@ -61,8 +62,10 @@ export const RecipeEditorHeader: React.FC<RecipeEditorHeaderProps> = ({
     const isBusy = disabled || saving || isDeleting || publishing;
 
     return (
-        <header
-            className={`sticky top-0 z-30 bg-background/95 backdrop-blur-md -mt-4 pt-4 pb-3 flex items-center justify-end gap-1.5 sm:gap-2 border-b border-border/40 ${className}`.trim()}
+        <StickyPageHeader
+            as="header"
+            zIndexClass="z-30"
+            className={`mb-0 flex items-center justify-end gap-1.5 sm:gap-2 ${className}`.trim()}
         >
             {/* Top Right Action Buttons */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -121,7 +124,7 @@ export const RecipeEditorHeader: React.FC<RecipeEditorHeaderProps> = ({
                     />
                 )}
             </div>
-        </header>
+        </StickyPageHeader>
     );
 };
 
